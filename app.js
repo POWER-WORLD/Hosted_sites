@@ -43,14 +43,14 @@ function isValidSite(site) {
   return site && typeof site.id === "string" && typeof site.name === "string";
 }
 
-function saveSites() {
+function saveSites(nextSites) {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(sites));
-    document.querySelector(".sync-indicator").innerHTML = "<i></i> Saved in this browser";
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(nextSites));
+    return true;
   } catch (error) {
     console.error("Could not save sites:", error);
-    document.querySelector(".sync-indicator").textContent = "Could not save changes";
     showToast("Could not save changes in this browser.");
+    return false;
   }
 }
 
@@ -144,7 +144,6 @@ function render() {
   document.querySelector("#stat-live").textContent = sites.filter((site) => safeLink(site.frontend)).length;
   document.querySelector("#stat-backend").textContent = sites.filter((site) => safeLink(site.backend)).length;
   document.querySelector("#stat-databases").textContent = new Set(sites.map((site) => site.database).filter(Boolean)).size;
-  document.querySelector("#nav-count").textContent = sites.length;
   document.querySelector("#collection-total").textContent = sites.length;
   document.querySelector("#results-label").textContent = `Showing ${filtered.length} of ${sites.length} projects`;
 }
@@ -186,7 +185,7 @@ function normalizeOptionalUrl(value) {
   return parsed.href;
 }
 
-document.querySelectorAll("#top-add, #sidebar-add, #empty-add").forEach((button) => {
+document.querySelectorAll("#top-add, #empty-add").forEach((button) => {
   button.addEventListener("click", () => openModal());
 });
 document.querySelectorAll("#close-modal, #cancel-modal").forEach((button) => button.addEventListener("click", closeModal));
@@ -218,9 +217,11 @@ siteForm.addEventListener("submit", (event) => {
       type: document.querySelector("#site-type").value.trim()
     };
     if (!updated.name) throw new Error("Add a project name to continue.");
-    if (existing) sites = sites.map((site) => site.id === id ? updated : site);
-    else sites = [updated, ...sites];
-    saveSites();
+    const nextSites = existing
+      ? sites.map((site) => site.id === id ? updated : site)
+      : [updated, ...sites];
+    if (!saveSites(nextSites)) return;
+    sites = nextSites;
     render();
     closeModal();
     showToast(existing ? "Project details updated." : "Project added to your collection.");
@@ -238,8 +239,9 @@ grid.addEventListener("click", (event) => {
   if (button.dataset.action === "edit") openModal(site);
   if (button.dataset.action === "delete") {
     if (!window.confirm(`Remove "${site.name}" from your collection?`)) return;
-    sites = sites.filter((item) => item.id !== site.id);
-    saveSites();
+    const nextSites = sites.filter((item) => item.id !== site.id);
+    if (!saveSites(nextSites)) return;
+    sites = nextSites;
     render();
     showToast("Project removed.");
   }
