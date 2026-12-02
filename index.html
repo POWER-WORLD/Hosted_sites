@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>Hosted Sites · Control Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Hosted Sites home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4.5 7.8 7.5 4.3 7.5-4.3M12 12v8.5"/></svg>
+        </span>
+        <span>site<span class="brand-accent">stack</span></span>
+      </a>
+
+      <div class="side-label">WORKSPACE</div>
+      <nav class="navigation" aria-label="Main navigation">
+        <a class="nav-link active" href="#sites">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 9h17M8 4v5"/></svg>
+          <span>All sites</span><span class="nav-count" id="nav-count">0</span>
+        </a>
+        <a class="nav-link" href="#overview">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9m8 10V5m8 14v-7"/><path d="M2.5 19.5h19"/></svg>
+          <span>Overview</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-note">
+        <div class="note-spark">✦</div>
+        <strong>Your sites, in one place.</strong>
+        <p>Keep your projects and their hosting details organized.</p>
+        <button class="text-button" id="sidebar-add" type="button">Add a site <span aria-hidden="true">→</span></button>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="avatar">PW</span>
+        <span class="profile-copy"><strong>My workspace</strong><small>Personal account</small></span>
+        <span class="more-dots" aria-hidden="true">···</span>
+      </div>
+    </aside>
+
+    <main class="main-content" id="sites">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong>All sites</strong></div>
+        <div class="topbar-right">
+          <span class="sync-indicator"><i></i> Saved in this browser</span>
+          <button class="button button-primary top-add" id="top-add" type="button"><span class="plus">+</span> Add a site</button>
+        </div>
+      </header>
+
+      <section class="page-heading" id="overview">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR PROJECT LIBRARY</div>
+          <h1>Hosted sites<span class="heading-period">.</span></h1>
+          <p class="page-subtitle">A little home for everything you’ve shipped.</p>
+        </div>
+        <div class="heading-decoration" aria-hidden="true">
+          <span class="decoration-orbit orbit-one"></span><span class="decoration-orbit orbit-two"></span>
+          <span class="decoration-star">✳</span><span class="decoration-dot"></span>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Site statistics">
+        <article class="stat-card stat-blue">
+          <div class="stat-top"><span class="stat-icon">◈</span><span class="stat-caption">IN YOUR COLLECTION</span></div>
+          <div class="stat-value" id="stat-total">0</div>
+          <div class="stat-label">Total projects <span class="stat-trend">↗</span></div>
+          <span class="stat-shape" aria-hidden="true"></span>
+        </article>
+        <article class="stat-card stat-orange">
+          <div class="stat-top"><span class="stat-icon">↗</span><span class="stat-caption">LIVE & READY</span></div>
+          <div class="stat-value" id="stat-live">0</div>
+          <div class="stat-label">Frontend URLs</div>
+          <span class="stat-shape" aria-hidden="true"></span>
+        </article>
+        <article class="stat-card stat-purple">
+          <div class="stat-top"><span class="stat-icon">⌘</span><span class="stat-caption">BEHIND THE SCENES</span></div>
+          <div class="stat-value" id="stat-backend">0</div>
+          <div class="stat-label">Backend services</div>
+          <span class="stat-shape" aria-hidden="true"></span>
+        </article>
+        <article class="stat-card stat-green">
+          <div class="stat-top"><span class="stat-icon">▦</span><span class="stat-caption">IN THE MIX</span></div>
+          <div class="stat-value stat-value-text" id="stat-databases">0</div>
+          <div class="stat-label">Database types</div>
+          <span class="stat-shape" aria-hidden="true"></span>
+        </article>
+      </section>
+
+      <section class="collection-section">
+        <div class="collection-header">
+          <div class="collection-title">
+            <h2>Your collection <span class="collection-total" id="collection-total">0</span></h2>
+            <p>All the details, right where you need them.</p>
+          </div>
+          <div class="toolbar">
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+              <input id="search-input" type="search" placeholder="Search projects..." autocomplete="off" aria-label="Search projects">
+              <kbd>/</kbd>
+            </label>
+            <label class="filter-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"/></svg>
+              <select id="database-filter" aria-label="Filter by database">
+                <option value="all">All databases</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="site-grid" id="site-grid" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-icon">✳</div>
+          <h3 id="empty-title">No sites here just yet</h3>
+          <p id="empty-message">Add your first project and keep all its links in one place.</p>
+          <button class="button button-primary" id="empty-add" type="button"><span class="plus">+</span> Add a site</button>
+        </div>
+        <footer class="list-footer"><span id="results-label"></span><span>Made for the things you build <span class="footer-heart">♥</span></span></footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <section class="site-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-heading">
+        <div><span class="modal-kicker">PROJECT DETAILS</span><h2 id="modal-title">Add a site</h2></div>
+        <button class="icon-button close-modal" id="close-modal" type="button" aria-label="Close dialog">×</button>
+      </div>
+      <p class="modal-intro">Keep your project links and tech details together.</p>
+      <form id="site-form">
+        <input id="site-id" type="hidden">
+        <label class="form-field">
+          <span>Project name <b>*</b></span>
+          <input id="project-name" name="name" type="text" placeholder="e.g. My awesome project" maxlength="80" required>
+        </label>
+        <label class="form-field">
+          <span>Frontend URL</span>
+          <input id="frontend-url" name="frontend" type="url" placeholder="https://your-site.com">
+        </label>
+        <label class="form-field">
+          <span>Backend URL</span>
+          <input id="backend-url" name="backend" type="url" placeholder="https://api.your-site.com">
+        </label>
+        <div class="form-row">
+          <label class="form-field">
+            <span>Database</span>
+            <input id="database" name="database" type="text" placeholder="e.g. MongoDB" maxlength="40">
+          </label>
+          <label class="form-field">
+            <span>Type</span>
+            <input id="site-type" name="type" type="text" placeholder="e.g. Web app" maxlength="40">
+          </label>
+        </div>
+        <div class="form-error" id="form-error" role="alert" hidden></div>
+        <div class="modal-actions">
+          <button class="button button-quiet" id="cancel-modal" type="button">Cancel</button>
+          <button class="button button-primary" id="save-button" type="submit">Add project</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
